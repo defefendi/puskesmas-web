@@ -125,10 +125,10 @@ function AdminMain({ setIsLoggedIn }: { setIsLoggedIn: (val: boolean) => void })
               <GenericAdminTab title="Kelola Tenaga Medis" collectionId="tenaga_medis" titleField="nama" subtitleField="jabatan" />
             )}
             {activeTab === "poli" && (
-              <GenericAdminTab title="Kelola Poli/Layanan" collectionId="layanan" titleField="nama_layanan" subtitleField="deskripsi" />
+              <GenericAdminTab title="Kelola Poli/Layanan" collectionId="layanan" titleField="nama" subtitleField="deskripsi" />
             )}
             {activeTab === "program" && (
-              <GenericAdminTab title="Kelola Program" collectionId="program" titleField="nama_program" subtitleField="deskripsi" />
+              <GenericAdminTab title="Kelola Program" collectionId="program" titleField="nama" subtitleField="deskripsi" />
             )}
             {activeTab === "rujukan" && (
               <GenericAdminTab title="Info Rujukan" collectionId="info_rujukan" titleField="judul" subtitleField="isi" />
