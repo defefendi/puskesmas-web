@@ -397,14 +397,18 @@ export function TabDetailKlaster() {
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const payload = {
+      const payload: Record<string, string> = {
         nama_klaster: namaKlaster,
         sasaran: sasaran,
         layanan: layananKami,
         fasilitas: fasilitas,
-        url_gambar_ruangan: urlGambarRuangan,
-        url_struktur_organisasi: urlStrukturOrganisasi,
       };
+      if (urlGambarRuangan.trim()) {
+        payload.url_gambar_ruangan = urlGambarRuangan.trim();
+      }
+      if (urlStrukturOrganisasi.trim()) {
+        payload.url_struktur_organisasi = urlStrukturOrganisasi.trim();
+      }
 
       if (editId) {
         await databases.updateDocument("puskesmaslenteng_db", "detail_klaster", editId, payload);
