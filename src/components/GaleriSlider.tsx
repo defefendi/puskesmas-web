@@ -54,13 +54,13 @@ export default function GaleriSlider() {
       <h2 className="text-[20px] font-bold text-[var(--ink)] mb-4">Galeri Kegiatan</h2>
       
       {loading ? (
-        <div className="w-full h-[300px] bg-gray-100 animate-pulse rounded-[16px] flex items-center justify-center">
+        <div className="w-full aspect-video bg-gray-100 animate-pulse rounded-[16px] flex items-center justify-center">
           <span className="text-gray-400">Memuat galeri...</span>
         </div>
       ) : (
         <div ref={scrollRef} className="w-full flex overflow-x-auto snap-x snap-mandatory hide-scrollbar pb-4">
           {images.map((url, idx) => (
-            <div key={idx} className="snap-center shrink-0 w-full h-[300px] relative rounded-[16px] overflow-hidden">
+            <div key={idx} className="snap-center shrink-0 w-full aspect-video relative rounded-[16px] overflow-hidden">
               <Image 
                 src={url} 
                 alt={`Galeri ${idx + 1}`} 
