@@ -38,7 +38,8 @@ export default function PendaftaranPage() {
         const tt = parseInt(nik.substring(10, 12));
         
         const tanggalLahir = hh > 40 ? hh - 40 : hh;
-        const tahunLahir = tt > 26 ? 1900 + tt : 2000 + tt;
+        const currentTwoDigitYear = new Date().getFullYear() % 100;
+        const tahunLahir = tt > currentTwoDigitYear ? 1900 + tt : 2000 + tt;
         
         const dob = new Date(tahunLahir, bb - 1, tanggalLahir);
         const today = new Date();
@@ -87,7 +88,7 @@ export default function PendaftaranPage() {
           klaster: formData.klaster,
           status: 'Menunggu',
           nik: formData.nik,
-          usia: parseInt(formData.usia) || 0,
+          usia: String(formData.usia || '0'),
           keluhan: formData.keluhan
         }
       );

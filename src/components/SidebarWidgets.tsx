@@ -49,11 +49,31 @@ export function InfoRujukan() {
 
 // --- Program Inovasi ---
 export function ProgramInovasi() {
-  const programs = [
+  const defaultPrograms = [
     { nama: "Ketan Srikandi", desc: "Kelompok Pantauan Sukarela Risti Kandungan" },
     { nama: "Teropong Emas", desc: "Temukan, Obati, Pantau Orang dengan Gangguan Jiwa" },
     { nama: "Gempur Rokok", desc: "Gerakan Membantu Perokok Berhenti Rokok" }
   ];
+  const [programs, setPrograms] = useState<{ nama: string; desc: string }[]>(defaultPrograms);
+
+  useEffect(() => {
+    const fetchPrograms = async () => {
+      try {
+        const res = await databases.listDocuments("puskesmaslenteng_db", "program");
+        if (res.documents.length > 0) {
+          setPrograms(
+            res.documents.map((doc: any) => ({
+              nama: doc.nama || "-",
+              desc: doc.deskripsi || doc.jadwal || ""
+            }))
+          );
+        }
+      } catch (e: any) {
+        console.warn("Error fetching program:", e.message);
+      }
+    };
+    fetchPrograms();
+  }, []);
 
   return (
     <div className="bg-white rounded-[20px] shadow-sm border border-gray-100 p-6 flex flex-col items-start w-full">

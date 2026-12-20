@@ -6,17 +6,18 @@ import { Query } from 'appwrite';
 
 export const revalidate = 60;
 
-export default async function DetailBerita({ params }: { params: { id: string } }) {
+export default async function DetailBerita({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   let item = null;
   let recentList: any[] = [];
   
   try {
-    item = await databases.getDocument('puskesmaslenteng_db', 'pengumuman', params.id);
+    item = await databases.getDocument('puskesmaslenteng_db', 'pengumuman', id);
     const recentRes = await databases.listDocuments('puskesmaslenteng_db', 'pengumuman', [
       Query.orderDesc('$createdAt'),
       Query.limit(5)
     ]);
-    recentList = recentRes.documents.filter((d: any) => d.$id !== params.id).slice(0, 3);
+    recentList = recentRes.documents.filter((d: any) => d.$id !== id).slice(0, 3);
   } catch (e: any) {
     console.warn("Item not found", e.message);
   }

@@ -59,46 +59,83 @@ export default function AdminDashboard() {
 
 function AdminMain({ setIsLoggedIn }: { setIsLoggedIn: (val: boolean) => void }) {
   const [activeTab, setActiveTab] = useState<TabName>("klaster");
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleSelectTab = (tab: TabName) => {
+    setActiveTab(tab);
+    setIsMobileMenuOpen(false);
+  };
   
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col font-sans">
       {/* Top App Bar */}
-      <header className="h-[70px] bg-white border-b border-gray-200 flex items-center px-4 sticky top-0 z-20">
-        <Link href="/" className="text-[var(--green-deep)] mr-4 p-2 hover:bg-gray-100 rounded-full transition">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
-        </Link>
-        
-        <div className="flex items-center gap-3">
-          <div className="w-[40px] h-[40px] bg-[var(--green-deep)] rounded-[10px] flex items-center justify-center">
-            {/* Simple logo placeholder resembling the screenshot */}
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </div>
-          <div className="flex flex-col">
-            <h1 className="font-bold text-[16px] text-gray-800 leading-tight">Admin</h1>
-            <p className="text-[12px] text-gray-400 font-medium">Sistem Informasi Manajemen Puskesmas</p>
+      <header className="h-[70px] bg-white border-b border-gray-200 flex items-center justify-between px-4 sticky top-0 z-20">
+        <div className="flex items-center">
+          <Link href="/" className="text-[var(--green-deep)] mr-2 md:mr-4 p-2 hover:bg-gray-100 rounded-full transition">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </Link>
+          
+          <div className="flex items-center gap-3">
+            <div className="w-[40px] h-[40px] bg-[var(--green-deep)] rounded-[10px] flex items-center justify-center">
+              {/* Simple logo placeholder resembling the screenshot */}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div className="flex flex-col">
+              <h1 className="font-bold text-[16px] text-gray-800 leading-tight">Admin</h1>
+              <p className="text-[12px] text-gray-400 font-medium">Sistem Informasi Manajemen Puskesmas</p>
+            </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+          aria-label="Toggle Menu Admin"
+          className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            {isMobileMenuOpen ? (
+              <>
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </>
+            ) : (
+              <>
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </>
+            )}
+          </svg>
+        </button>
       </header>
 
-      <div className="flex flex-1 overflow-hidden">
+      <div className="flex flex-1 overflow-hidden relative">
+        {isMobileMenuOpen && (
+          <div
+            className="fixed inset-0 bg-black/40 z-20 md:hidden"
+            onClick={() => setIsMobileMenuOpen(false)}
+          />
+        )}
+
         {/* Sidebar */}
-        <aside className="w-[280px] bg-white border-r border-gray-200 flex flex-col justify-between overflow-y-auto hidden md:flex">
+        <aside className={`w-[280px] bg-white border-r border-gray-200 flex-col justify-between overflow-y-auto ${isMobileMenuOpen ? "flex fixed inset-y-0 left-0 top-[70px] z-30 shadow-xl" : "hidden"} md:flex md:static`}>
           <div className="flex flex-col py-6 px-4 gap-2">
             
-            <SidebarItem active={activeTab === "antrean"} onClick={() => setActiveTab("antrean")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>} label="Dashboard Antrean" />
-            <SidebarItem active={activeTab === "pengumuman"} onClick={() => setActiveTab("pengumuman")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>} label="Kelola Pengumuman" />
-            <SidebarItem active={activeTab === "tenaga-medis"} onClick={() => setActiveTab("tenaga-medis")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} label="Kelola Tenaga Medis" />
-            <SidebarItem active={activeTab === "poli"} onClick={() => setActiveTab("poli")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>} label="Kelola Poli/Layanan" />
-            <SidebarItem active={activeTab === "program"} onClick={() => setActiveTab("program")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>} label="Kelola Program" />
-            <SidebarItem active={activeTab === "bed"} onClick={() => setActiveTab("bed")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>} label="Kelola Bed / Kamar" />
-            <SidebarItem active={activeTab === "rujukan"} onClick={() => setActiveTab("rujukan")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>} label="Info Rujukan" />
-            <SidebarItem active={activeTab === "artikel"} onClick={() => setActiveTab("artikel")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>} label="Kelola Artikel Kesehatan" />
-            <SidebarItem active={activeTab === "informasi"} onClick={() => setActiveTab("informasi")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>} label="Pusat Informasi & Link" />
-            <SidebarItem active={activeTab === "galeri"} onClick={() => setActiveTab("galeri")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>} label="Galeri Slider" />
+            <SidebarItem active={activeTab === "antrean"} onClick={() => handleSelectTab("antrean")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>} label="Dashboard Antrean" />
+            <SidebarItem active={activeTab === "pengumuman"} onClick={() => handleSelectTab("pengumuman")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>} label="Kelola Pengumuman" />
+            <SidebarItem active={activeTab === "tenaga-medis"} onClick={() => handleSelectTab("tenaga-medis")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>} label="Kelola Tenaga Medis" />
+            <SidebarItem active={activeTab === "poli"} onClick={() => handleSelectTab("poli")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>} label="Kelola Poli/Layanan" />
+            <SidebarItem active={activeTab === "program"} onClick={() => handleSelectTab("program")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>} label="Kelola Program" />
+            <SidebarItem active={activeTab === "bed"} onClick={() => handleSelectTab("bed")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>} label="Kelola Bed / Kamar" />
+            <SidebarItem active={activeTab === "rujukan"} onClick={() => handleSelectTab("rujukan")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg>} label="Info Rujukan" />
+            <SidebarItem active={activeTab === "artikel"} onClick={() => handleSelectTab("artikel")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>} label="Kelola Artikel Kesehatan" />
+            <SidebarItem active={activeTab === "informasi"} onClick={() => handleSelectTab("informasi")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>} label="Pusat Informasi & Link" />
+            <SidebarItem active={activeTab === "galeri"} onClick={() => handleSelectTab("galeri")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>} label="Galeri Slider" />
             
-            <SidebarItem active={activeTab === "klaster"} onClick={() => setActiveTab("klaster")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>} label="Kelola Detail Klaster" />
+            <SidebarItem active={activeTab === "klaster"} onClick={() => handleSelectTab("klaster")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg>} label="Kelola Detail Klaster" />
             
-            <SidebarItem active={activeTab === "pengaturan"} onClick={() => setActiveTab("pengaturan")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>} label="Pengaturan Situs" />
+            <SidebarItem active={activeTab === "pengaturan"} onClick={() => handleSelectTab("pengaturan")} icon={<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>} label="Pengaturan Situs" />
 
           </div>
           
@@ -217,7 +254,6 @@ function TabPengumuman() {
       setPenulis("");
       setFotoUrl("");
     }
-    setFile(null);
     setFile(null);
     setIsModalOpen(true);
   };
@@ -368,6 +404,7 @@ function TabArtikel() {
       setPenulis("");
       setFotoUrl("");
     }
+    setFile(null);
     setIsModalOpen(true);
   };
 
@@ -526,7 +563,7 @@ function TabGaleri() {
       setFile(null);
       fetchGaleri();
     } catch (e: any) {
-      alert("Gagal mengunggah gambar. Pastikan Anda sudah membuat Bucket dengan ID 'galeri_bucket' di Appwrite Storage. Error: " + e.message);
+      alert("Gagal mengunggah gambar. Pastikan Bucket Storage '69f9c0fb00347cb5a073' tersedia dan mengizinkan upload. Error: " + e.message);
     } finally {
       setIsUploading(false);
     }
